@@ -1,0 +1,19 @@
+## A.3 Code map and reproduction path {#sec-appendix-codemap .unnumbered}
+
+`r run_info()`
+
+```{r}
+#| label: tbl-code-map
+#| tbl-cap: "Code map of the analysis folder"
+t_code_map()
+```
+
+*Note.* All paths are relative to the analysis folder. The render needs no database and no password and takes about one minute. *Source:* this study.
+
+```{r}
+#| label: tbl-repro
+#| tbl-cap: "Reproduction path from the database to the paper"
+t_repro()
+```
+
+*Note.* The engine ran on 29 August 2026 and wrote the aggregate tables of the bundle. *Source:* this study.

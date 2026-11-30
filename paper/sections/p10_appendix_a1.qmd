@@ -1,0 +1,227 @@
+# Appendix {.unnumbered}
+
+## A.1 Companion tables {#sec-appendix-companions .unnumbered}
+
+Each companion table gives the values shown in a Results figure, so readers can consult the values directly.
+
+```{r}
+#| label: tbl-a1
+#| tbl-cap: "Companion of @fig-a-age: age distribution of children served, unit is unique children, weighted and sampled"
+TBLS[["a1"]]
+```
+
+```{r}
+#| label: tbl-a2
+#| tbl-cap: "Companion of @fig-a-agesex: children served by age group and sex, unit is unique children, weighted, and per cent within the age group"
+TBLS[["a2"]]
+```
+
+```{r}
+#| label: tbl-a3
+#| tbl-cap: "Companion of @fig-a-trend: children served per year, unit is unique children"
+TBLS[["a3"]]
+```
+
+```{r}
+#| label: tbl-a4
+#| tbl-cap: "Companion of @fig-a-island: children served by island, unit is unique children"
+TBLS[["a4"]]
+```
+
+```{r}
+#| label: tbl-a5
+#| tbl-cap: "Companion of @fig-a-prov: the 12 provinces with the most children served, unit is weighted children"
+TBLS[["a5"]]
+```
+
+```{r}
+#| label: tbl-cl1
+#| tbl-cap: "Companion of @fig-cl-all: claims by condition group, all services, unit is claims"
+TBLS[["cl1"]]
+```
+
+```{r}
+#| label: tbl-cl2
+#| tbl-cap: "Companion of @fig-cl-split: condition groups among hospital claims, unit is claims"
+TBLS[["cl2"]]
+```
+
+```{r}
+#| label: tbl-cl3
+#| tbl-cap: "Companion of @fig-cl-burden: children and children with an admission by condition group, unit is children"
+TBLS[["cl3"]]
+```
+
+```{r}
+#| label: tbl-cl4
+#| tbl-cap: "Companion of @fig-cl-trend: weighted children by condition group, 2019 and 2024"
+TBLS[["cl4"]]
+```
+
+```{r}
+#| label: tbl-b1
+#| tbl-cap: "Companion of @fig-b-year: primary-care visits per year, unit is visits"
+TBLS[["b1"]]
+```
+
+```{r}
+#| label: tbl-b2
+#| tbl-cap: "Companion of @fig-b-cov: pattern of levels used by the children served, unit is weighted children"
+TBLS[["b2"]]
+```
+
+```{r}
+#| label: tbl-c1
+#| tbl-cap: "Companion of @fig-c-util: weighted visits by level of care, 2019 and 2024"
+TBLS[["c1"]]
+```
+
+```{r}
+#| label: tbl-c2
+#| tbl-cap: "Companion of @fig-c-setting: hospital claims by setting, unit is claims"
+TBLS[["c2"]]
+```
+
+```{r}
+#| label: tbl-c3
+#| tbl-cap: "Companion of @fig-c-los: length of stay overall and by condition group, unit is inpatient claims and days"
+TBLS[["c3"]]
+```
+
+```{r}
+#| label: tbl-c5
+#| tbl-cap: "Companion of @fig-c-sev: inpatient claims by severity level, unit is claims"
+TBLS[["c5"]]
+```
+
+```{r}
+#| label: tbl-c6
+#| tbl-cap: "Companion of @fig-c-igd: hospital claims through an emergency unit by year, unit is weighted claims and per cent"
+TBLS[["c6"]]
+```
+
+```{r}
+#| label: tbl-c7
+#| tbl-cap: "Companion of @fig-c-own: hospital claims by ownership, unit is claims"
+TBLS[["c7"]]
+```
+
+```{r}
+#| label: tbl-d1
+#| tbl-cap: "Companion of @fig-d-ref: share of hospital claims with a recorded primary-care referral by year, unit is per cent"
+TBLS[["d1"]]
+```
+
+```{r}
+#| label: tbl-d2
+#| tbl-cap: "Companion of @fig-d-type: referred inpatient claims by type of the referring facility, unit is claims"
+TBLS[["d2"]]
+```
+
+```{r}
+#| label: tbl-f1
+#| tbl-cap: "Companion of @fig-f-cfrage: case fatality of admissions by age, unit is inpatient claims and deaths"
+TBLS[["f1"]]
+```
+
+```{r}
+#| label: tbl-f2
+#| tbl-cap: "Companion of @fig-f-cfrcl: case fatality of admissions by condition group, unit is inpatient claims and deaths"
+TBLS[["f2"]]
+```
+
+```{r}
+#| label: tbl-f3
+#| tbl-cap: "Companion of @fig-f-mort: hospital deaths by year, unit is deaths"
+TBLS[["f3"]]
+```
+
+```{r}
+#| label: tbl-f4
+#| tbl-cap: "Companion of @fig-f-acsc: admissions for ambulatory care sensitive conditions by year, unit is inpatient claims"
+TBLS[["f4"]]
+```
+
+```{r}
+#| label: tbl-g1
+#| tbl-cap: "Companion of @fig-g: co-conditions in the hospital records of the children, unit is children"
+TBLS[["g1"]]
+```
+
+```{r}
+#| label: tbl-h1
+#| tbl-cap: "Companion of @fig-h-year: hospital spending by year, unit is IDR billion"
+TBLS[["h1"]]
+```
+
+```{r}
+#| label: tbl-h2
+#| tbl-cap: "Companion of @fig-h-setting: hospital spending by setting, unit is IDR billion"
+TBLS[["h2"]]
+```
+
+```{r}
+#| label: tbl-h3
+#| tbl-cap: "Companion of @fig-h-cluster: hospital spending by condition group, unit is IDR billion"
+TBLS[["h3"]]
+```
+
+```{r}
+#| label: tbl-h4
+#| tbl-cap: "Companion of @fig-h-age: hospital spending by age at the event, unit is IDR billion"
+TBLS[["h4"]]
+```
+
+```{r}
+#| label: tbl-h6
+#| tbl-cap: "Companion of @fig-h-pareto: concentration of spending among children with spending, unit is per cent of spending"
+TBLS[["h6"]]
+```
+
+```{r}
+#| label: tbl-i1
+#| tbl-cap: "Companion of @fig-i-island: served rate by island, unit is children served per 1,000 members"
+TBLS[["i1"]]
+```
+
+```{r}
+#| label: tbl-i3
+#| tbl-cap: "Companion of @fig-i-seg: served rate by membership segment, unit is children served per 1,000 members"
+TBLS[["i3"]]
+```
+
+```{r}
+#| label: tbl-i5
+#| tbl-cap: "Companion of @fig-i-repr: representation index of the children served, unit is per cent and ratio"
+TBLS[["i5"]]
+```
+
+```{r}
+#| label: tbl-s1
+#| tbl-cap: "Companion of @fig-s1-intensity: condition groups by children, share with an admission, spending and case fatality, unit is as drawn"
+TBLS[["s1"]]
+```
+
+```{r}
+#| label: tbl-s2
+#| tbl-cap: "Companion of @fig-s2-routes: pattern of levels used, referral in 2024 and referring facility, unit is as drawn"
+TBLS[["s2"]]
+```
+
+```{r}
+#| label: tbl-s3
+#| tbl-cap: "Companion of @fig-s3-provinces: served rate by province, unit is children served per 1,000 members"
+TBLS[["s3"]]
+```
+
+## A.2 Where the exhibits of the earlier edition went {#sec-appendix-map .unnumbered}
+
+Every figure and table of edition 3 is kept. The table gives the new home of each exhibit.
+
+```{r}
+#| label: tbl-exhibit-map
+#| tbl-cap: "Exhibits of edition 3 and the place of each exhibit in this paper"
+t_exhibit_map()
+```
+
+*Note.* The old exhibits were grouped in pillars. Tables that only repeat the numbers of a figure moved to Appendix A.1. *Source:* this study.

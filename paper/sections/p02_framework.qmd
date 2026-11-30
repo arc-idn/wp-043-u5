@@ -1,0 +1,37 @@
+# Conceptual framework and hypotheses {#sec-framework}
+
+## What the literature says about the path from illness to a claim
+
+**The literature supports reading claims along the care pathway. Illness creates need, families and facilities shape whether children receive care, and claims record only care received.** Because populations, periods and endpoints differ, the analysis considers studies separately and does not pool any with the claims. A hospital claim alone cannot answer four questions. @tbl-literature lists community illness, family care seeking, access to a first contact, and care intensity after a child is recorded.
+
+```{r}
+#| label: tbl-literature
+#| tbl-cap: "Evidence used to read the claims of children younger than five years"
+t_literature()
+```
+
+*Note.* The studies cover populations other than the claims sample, so the studies help interpret the claims and provide no denominator. *Source:* the studies named in the table, listed in the references.
+
+## The pathway of a child in claims
+
+**Claims follow a child through five steps of care, and the framework states what each step should show.** A child with an illness first meets the scheme at a Puskesmas or primary clinic (*fasilitas kesehatan tingkat pertama*, FKTP), or goes directly to hospital. An FKTP receives a capitation payment and records some diagnoses. A referral sends the child to a hospital or another referral facility (*fasilitas kesehatan rujukan tingkat lanjut*, FKRTL). The hospital records diagnoses, the stay and the case-based tariff package of the Indonesian case-base groups (INA-CBG). The outcome appears in claims as length of stay, discharge status and the verified amount paid. @fig-framework shows the pathway steps, the hypotheses from @tbl-hypotheses for each step, and the burden no claim records.
+
+```{r}
+#| label: fig-framework
+#| fig-cap: "**The pathway of care for a child younger than five years in JKN: five steps are recorded in claims and the rest is not.** Conceptual diagram, not an estimated model. Upper row: the steps of the pathway with the hypotheses of @tbl-hypotheses attached to the step. Middle row: what the claims record at the step. Dashed box: what no claim records. Source: this study."
+#| fig-width: 8
+#| fig-height: 4.6
+f_framework()
+```
+
+## Hypotheses
+
+**Seven hypotheses state what the claims should show if care for children follows the pathway and the scheme reaches all children equally.** The authors wrote the hypotheses after seeing earlier results from the same data and tested the hypotheses by description only. The paper makes no claim of prior registration. The Discussion examines each hypothesis against the evidence (@sec-discussion-hyp).
+
+```{r}
+#| label: tbl-hypotheses
+#| tbl-cap: "Hypotheses, the expectation in claims and the evidence the claims cannot supply"
+t_hypotheses()
+```
+
+*Note.* The Discussion addresses the hypotheses in @sec-discussion-hyp. *Source:* this study.

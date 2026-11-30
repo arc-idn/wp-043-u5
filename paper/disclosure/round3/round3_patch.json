@@ -1,0 +1,164 @@
+{
+"paper": 43,
+"figures": 38,
+"figure_edits": {
+"19": [
+[
+"='58.75px' lengthAdjust='spacingAndGlyphs'>3. Moderate</text>\n<text x='461.55' y='250.90' text-anchor='middle' style='font-size: 11.00px; font-family: \"Arial\";'",
+"</text>\n<text transform='translate(14.21,121.81) rotate(-90)' text-anchor='middle' style='font-size: 11.50px; font-family: \"Arial\";' textLength='131.00px' lengt",
+">4. Severe or not recorded",
+128
+]
+],
+"23": [
+[
+"hAdjust='spacingAndGlyphs'>0.5%</text>\n<text x='",
+"' y='31.83' style='font-size: 9.39px; font-famil",
+"264.40",
+128
+],
+[
+" font-family: \"Arial\";'>n&lt;10</text>\n<text x='",
+"' y='219.28' style='font-size: 9.39px; font-fami",
+"264.40",
+128
+]
+],
+"32": [
+[
+"2' r='4.19' style='stroke-width: 0.77; stroke: #",
+"; fill-opacity: 0.85;' />\n<circle cx='455.52' cy",
+"B3B3B3; stroke-opacity: 0.85; fill: #B3B3B3",
+128
+],
+[
+"8' r='1.73' style='stroke-width: 0.77; stroke: #",
+"; fill-opacity: 0.85;' />\n<circle cx='66.76' cy=",
+"B3B3B3; stroke-opacity: 0.85; fill: #B3B3B3",
+128
+]
+]
+},
+"text_edits": [
+[
+"rs. Among the 175,419 sampled children, weights ",
+"</p>\n<p><strong>A child is a member aged 0 to 4 ",
+"have a median of 22.1 and range widely.",
+128
+],
+[
+"15-2024.</p>\n<p><strong>Most admissions are mild",
+".</strong> The severity code (FKL23) classifies ",
+"",
+128
+],
+[
+"g> The severity code (FKL23) classifies 109,825 ",
+" (<a href=\"#fig-c-sev\" class=\"quarto-xref\">Figur",
+"of the 130,340 inpatient claims as mild, 14,275 as moderate and the remaining 6,240 as severe or without a usable code",
+128
+],
+[
+"rity level (FKL23: 2 mild, 3 moderate, 4 severe)",
+". Companion: Table 39. Source: BPJS Kesehatan Sa",
+"; the severe bar includes the fewer than 10 claims without a usable code",
+128
+],
+[
+"rity level (FKL23: 2 mild, 3 moderate, 4 severe)",
+". Companion: <a href=\"#tbl-c5\" class=\"quarto-xre",
+"; the severe bar includes the fewer than 10 claims without a usable code",
+128
+],
+[
+"g>Among condition groups with a death estimate, ",
+", while diarrhoea has a low case fatality.</stro",
+"pneumonia has the highest case fatality",
+256
+],
+[
+"51% for dengue and 0.39% for diarrhoea, and the ",
+" on fewer than 10 deaths (<a href=\"#fig-f-cfrcl\"",
+"values for malnutrition and acute upper respiratory infection rest",
+128
+],
+[
+"#tbl-f2\" class=\"quarto-xref\">Table 45</a>). The ",
+"comparison is descriptive. The claims do not est",
+"",
+128
+],
+[
+"=\"quarto-lightbox-gallery-23\" title=\"Figure 23. ",
+" groups with an estimate. Deaths recorded at dis",
+"Pneumonia has the highest case fatality among the four",
+256
+],
+[
+"of the inpatient claims coded to the group. The ",
+". Companion: Table 45. Source: BPJS Kesehatan Sa",
+"values for malnutrition and acute upper respiratory infection rest on fewer than 10 deaths and are not shown",
+128
+],
+[
+"9ba-4598-a22c-09a6ac19f8ca\">\nFigure 23. <strong>",
+" groups with an estimate.</strong> Deaths record",
+"Pneumonia has the highest case fatality among the four",
+256
+],
+[
+"of the inpatient claims coded to the group. The ",
+". Companion: <a href=\"#tbl-f2\" class=\"quarto-xre",
+"values for malnutrition and acute upper respiratory infection rest on fewer than 10 deaths and are not shown",
+128
+],
+[
+"ndition group, unit is inpatient claims and days",
+"\n</figcaption>\n<div aria-describedby=\"tbl-c3-cap",
+". The counts are inpatient claims; mean and median use the claims with a valid stay, all but fewer than 10.",
+128
+],
+[
+"d class=\"gt_row gt_right\" headers=\"n inpatient\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Mean ",
+"130,340",
+128
+],
+[
+"ss=\"gt_row gt_left gt_striped\" headers=\"Category\">Perinatal and neonatal conditions (P00-P96)</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"n inpatient\">",
+"</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Mean LOS\">4.0</td>\n<td class=\"gt_row gt_right gt_striped\" headers=\"Median\">3</td>\n</tr>\n<tr class=\"odd\">\n<",
+"39,654",
+128
+],
+[
+"eveal a hidden count by subtraction as withheld.",
+"</figcaption>\n<div aria-describedby=\"tbl-c5-capt",
+" Severe claims and the fewer than 10 claims without a usable code are shown together, computed from the printed totals.\n",
+128
+],
+[
+"ss=\"gt_row gt_left\" headers=\"Severity\">4. Severe",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Weigh",
+" or not recorded",
+128
+],
+[
+"\n<td class=\"gt_row gt_right\" headers=\"Weighted\">",
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Raw\">",
+"329,088",
+128
+],
+[
+"</td>\n<td class=\"gt_row gt_right\" headers=\"Raw\">",
+"</tr>\n</tbody><tfoot>\n<tr class=\"gt_sourcenotes ",
+"6,240</td>\n",
+512
+],
+[
+"nt claims are 109,825 mild, 14,275 moderate and ",
+" (edition 2: “moderate” 109,825, “severe” 14,275",
+"6,240 severe or without a usable code (fewer than 10 without a usable code)",
+128
+]
+]
+}

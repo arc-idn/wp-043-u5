@@ -1,0 +1,132 @@
+---
+title: "Under-Five Child Health under JKN, Indonesia, 2015-2024"
+subtitle: "How many children are served, how children reach care, what the claims record about conditions, deaths and costs, and whether care is equal"
+author: "ARC Research Center, Maternal Neonatal and Child Health"
+date: "2026-11-26"
+date-format: "D MMMM YYYY"
+pagetitle: "Under-Five Child Health under JKN, Indonesia, 2015-2024 | ARC Institute"
+---
+
+```{=html}
+<!--
+==============================================================================
+Under-five child health under JKN, Indonesia, 2015-2024  (canonical paper, English)
+
+HOW TO RUN IN RSTUDIO
+  1. Open MNC-E-04.Rproj (in the parent folder) in RStudio.
+  2. Open this file, analysis/report_u5_jkn_EN.qmd, and press Render (or run quarto render report_u5_jkn_EN.qmd in the analysis folder).
+     Output: analysis/report_u5_jkn_EN.html. The numbers behind every table go to analysis/outputs/tables/, one workbook of them to
+     analysis/outputs/u5_jkn_report_tables.xlsx, and the register of every number in the text to analysis/outputs/_numbers.csv.
+     The render takes about one minute and needs no database and no password.
+  The paper starts from the frozen bundle of 66 aggregate objects that the SQL engine wrote on 29 August 2026 (data/frozen/u5_jkn_aggregates.rds).
+  The engine (R/sql_engine/engine_u5.R) reads the database and cleans and aggregates inside the database, so the folder is marked presentation only.
+
+FLOW
+  data/frozen/u5_jkn_aggregates.rds     the 66 aggregate objects the engine wrote (list A), with the patient table (175,419 children) inside
+  data/extract/severity_fkl23.csv       inpatient claims by severity code, from R/00_extract.R (database step, run by an authorised person)
+  data/crosscheck_ages0to4_child_run.csv  yearly children aged 0 to 4 years from a later run for children aged 0 to 17 years (a check of 2022)
+  data/exhibit_map.csv                  the map of the exhibits of edition 3
+  R/03_setup.R                          packages, options, ARC style (R/arc_style.R)
+  R/01_bundle.R, R/02_corrections.R     list A with English labels; the two corrections of edition 3
+  R/04_house.R                          chart colours (MNC maroon), chart theme, number formats, helper that writes the numbers behind every table
+  R/05_text_helpers.R, R/06_numbers.R   number register of the text, validator, inequality measures
+  R/07_exhibits.R, R/08_tables.R        every figure and every table of the paper
+  R/09_workbook.R, R/10_revisions.R     companion workbook; rows of the revision history
+  sections/*.qmd                        the chapters of the paper
+  references.bib, R/apa.csl             the sources and their style
+  outputs/                              everything the render writes
+==============================================================================
+-->
+```
+
+```{r}
+#| label: setup
+#| include: false
+# Setup of the render: stops unless the render runs in the analysis folder (Quarto runs the chunks of a document in the folder of the
+# document), then runs the steps of the paper in order. Reads data/, geo/ and R/; writes outputs/.
+stopifnot(file.exists("report_u5_jkn_EN.qmd"))
+source(file.path("R", "03_setup.R"))          # step 3: packages, options, ARC style
+source(file.path("R", "01_bundle.R"))         # step 1: list A from the frozen bundle, English labels
+source(file.path("R", "02_corrections.R"))    # step 2: the corrections of edition 3 (severity by code, co-condition denominator)
+NF <- A$meta
+source(file.path("R", "04_house.R"))          # step 4: chart colours, chart theme, number formats, table helper
+source(file.path("R", "05_text_helpers.R"))   # step 5: number register, run information
+source(file.path("R", "07_exhibits.R"))       # step 7: figures (and the companion table kept with each) and the tables that stand alone
+source(file.path("R", "06_numbers.R"))        # step 6: every number quoted in the text, registered once
+source(file.path("R", "08_tables.R"))         # step 8: tables of the text
+source(file.path("R", "09_workbook.R"))       # step 9: companion workbook
+knitr::opts_chunk$set(dev = "svglite", fig.ext = "svg", fig.align = "center", out.width = "100%")   # vector figures
+```
+
+::: {.edition-line}
+**Edition 6, 26 November 2026.**
+
+**Author and analysis:** ARC Research Center, Maternal Neonatal and Child Health.
+:::
+
+# Abstract {.unnumbered}
+
+**Background.** Lower respiratory infections, diarrhoea and complications of birth are leading causes of death among children younger than five years worldwide [@perin2022]. The national health insurance scheme, *Jaminan Kesehatan Nasional* (JKN), covers most Indonesian children. Little is known from JKN claims about how many children younger than five years the scheme serves over time, how children reach care, what conditions, deaths and costs the claims record, and whether care is equal between regions and membership segments. The analysis used JKN claims from 2015 to 2024 to describe care for children aged 0 to 4 years. Eight questions covered the number of children served over time, the children's profile and geography, the care pathway, reasons for care, preventable care and deaths, other hospital conditions, spending and inequality.
+
+**Methods.** The analysis used the regular sample of the BPJS Kesehatan Sample Data (about one per cent of members), weighted to national projections. A child was a member aged 0 to 4 years in the year of service with at least one primary-care or hospital claim. The cohort included `r N$n_cohort$text` children. The analysis described annual weighted counts of children served, levels of care, referrals, recorded conditions, length of stay and admission severity. Measures also included deaths recorded in hospital, admissions for ambulatory care sensitive conditions (ACSC), hospital spending based on the verified amount, and served rates by membership segment, province and island. The descriptive analysis examined the exhibits against the framework's seven hypotheses.
+
+**Findings.** The weighted number of children served was `r N$w15$text` in 2015, rose to `r N$w17$text` in 2017, fell to `r N$w21$text` in 2021 and reached `r N$w24$text` in 2024. The count for 2022 is a lower bound because the primary-care file for the year is almost empty. Of the weighted children served, `r N$cov_fktp$text` used primary care only, `r N$cov_both$text` used both levels and `r N$cov_fkrtl$text` used a hospital only. Perinatal and neonatal conditions were coded for the most children with an admission (`r N$cb_inp_peri$text` sampled children), and ambulatory care sensitive conditions accounted for `r N$acsc24$text` of 2024 admissions. The case fatality of admissions was `r N$cfr$text`, compared with `r N$cfr_inf$text` for infants. Hospital spending was IDR `r N$cost24$text` billion in 2024. Inpatient claims accounted for `r N$inp_share_decade$text` of spending over the ten years, infants for `r N$cost_inf_share$text`, and the costliest 10% of children with spending for `r N$par10$text`. The served rate per 1,000 members was `r N$seg_ppu$text` in the wage-earner segment and `r N$seg_apbn$text` in the segment subsidised by the national budget (ratio `r N$seg_ratio$text`); Java’s rate was `r N$ratio_java_mp$text` times the rate in Maluku and Papua.
+
+**Interpretation.** **JKN pays for a large and recovering volume of care for children younger than five years. Infants carry the heaviest hospital burden, and children in the subsidised segments and in the east are recorded least.** Served rates are cumulative and describe recorded contact. The claims cannot separate need from access. The claims contain no anthropometry or deaths outside hospital. The count for 2022 and the series for 2015 and 2016 require careful interpretation. The share of children who use primary care, the share of hospital claims with a recorded referral, the share of admissions for ambulatory care sensitive conditions and the served rate by province and segment would show whether care for children improves.
+
+**Keywords:** child health; under-five children; national health insurance; claims data; hospital care; preventable hospitalisation; health care costs; health inequality; Indonesia; JKN
+
+{{< include sections/p01_introduction.qmd >}}
+
+{{< include sections/p02_framework.qmd >}}
+
+{{< include sections/p03_data.qmd >}}
+
+{{< include sections/p05_methods.qmd >}}
+
+{{< include sections/p06_results.qmd >}}
+
+{{< include sections/p07_results_b.qmd >}}
+
+{{< include sections/p08_discussion.qmd >}}
+
+{{< include sections/p09_data_required.qmd >}}
+
+{{< include sections/p11_answers.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+{{< include sections/p10_appendix_a1.qmd >}}
+
+{{< include sections/s_codemap.qmd >}}
+
+## A.4 Revision history {#sec-appendix-revisions .unnumbered}
+
+**The paper is revised in numbered editions, and the table lists what changed in each edition.** The table numbers in the rows of the earlier editions are the numbers of those editions (Appendix A.2).
+
+```{r}
+#| label: revision-history
+#| results: asis
+#| echo: false
+# Revision history table. Editions 1 to 3 are as published; the row of edition 5 lists the reader-language pass; the row of edition 4 lists the changes of the text, old to new, with the new figures
+# read from the number register. Reads R/10_revisions.R; writes nothing.
+source(file.path("R", "10_revisions.R"))
+cat(paste(c("| Edition | Date | What changed |", "|---|---|---|", ROWS_OLD, row4, row5, row6), collapse = "\n"), "\n")
+```
+
+```{r}
+#| label: tbl-r1
+#| tbl-cap: "Co-condition shares corrected in edition 3, unit is per cent of children"
+t_r1()
+```
+
+```{r}
+#| label: write-outputs
+#| include: false
+# Closing steps: the register of every number quoted in the text (outputs/_numbers.csv) and the companion workbook (outputs/u5_jkn_report_tables.xlsx).
+write_numbers()
+write_workbook()
+```

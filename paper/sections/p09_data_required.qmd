@@ -1,0 +1,13 @@
+# Data still required {#sec-data-required}
+
+**Six kinds of data would change what the claims can show about health care for children younger than five years.** Annual child membership by province, membership segment and age would replace the cumulative denominator, permit annual rates and provide a verified source for 2020 to 2024. Repeating the analysis with the complete 2022 primary-care file would replace the lower bounds for 2022. The household surveys Riskesdas and the Indonesian Health Survey (SKI) provide community prevalence of respiratory infection and diarrhoea and report immunisation coverage. A table of these community measures would allow children served to be compared with children who need care. Anthropometry and birth weight from nutrition and perinatal records would measure stunting, wasting and low birthweight. Deaths outside hospital would allow infant and under-five mortality to be computed. District counts of paediatric specialists, neonatal and paediatric intensive care beds and facilities following the Integrated Management of Childhood Illness strategy would put the served rate in the context of supply.
+
+**Eight named gaps are stated and not estimated.** @tbl-gaps lists each gap and what closing each gap would allow.
+
+```{r}
+#| label: tbl-gaps
+#| tbl-cap: "Named gaps in the evidence, stated and not estimated"
+t_gaps()
+```
+
+*Note.* The table lists the gaps so later analyses need not identify each gap again. *Source:* this study.

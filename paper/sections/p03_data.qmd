@@ -1,0 +1,57 @@
+# Data {#sec-data}
+
+## Source, cohort and weights {#sec-data-cohort}
+
+**The analysis uses the regular sample of the BPJS Kesehatan Sample Data, a one per cent household sample of members, from 2015 to 2024.** Only the regular sample contains primary-care (FKTP) claims and hospital (FKRTL) claims for the same members. The member file records date of birth, sex, membership segment, ward class and residence for each member. The claim files record dates and diagnoses coded in the International Classification of Diseases, tenth revision (ICD-10). The claim files also record the INA-CBG package of hospital claims, length of stay, discharge status and amounts. Every count is weighted by the member's sample weight (variable PSTV15) to project the sample to all members. Among the `r N$n_cohort$text` sampled children, weights range from `r N$w_min$text` to `r N$w_max$text`, with a median of `r N$w_med$text`.
+
+**A child is a member aged 0 to 4 years in the year of service, with at least one primary-care or hospital claim between 2015 and 2024.** Age is the year of service minus the year of birth (PSTV03), so age 0 means the child was seen in the calendar year of birth. A member can contribute claims at several ages, but the cohort includes each member once. The steps from the member file to the cohort appear in @tbl-cohort-flow. The cohort comprises `r N$n_cohort$text` children. Over the ten years, the weighted count of distinct children is `r N$w_cohort$text`. The `r N$claims_hosp$text` hospital claims and the children's primary-care visits make up `r N$claim_rows$text` rows of claims.
+
+```{r}
+#| label: tbl-cohort-flow
+#| tbl-cap: "Flow from the member file to the cohort, unit is unique children (sample)"
+tb_f_cohortflow()
+```
+
+*Note.* The primary-care and hospital groups identify the two levels of care recorded for children, and the groups overlap. For scale, the first row counts all members in the sample file. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+**The age groups follow the age at the earliest claim of the child, and the denominator of the served rates is the member file of children aged 0 to 9 years in 2024.** The age groups are infants (age 0), children aged 1 year, children aged 2 years and children aged 3 to 4 years. The rates per 1,000 members divide the weighted children served over the ten years by the weighted members aged 0 to 9 years in 2024 in the same group (@tbl-denominator). The denominator therefore covers more ages than the numerator, and @sec-data-checks explains how the wider age range affects interpretation.
+
+```{r}
+#| label: tbl-denominator
+#| tbl-cap: "Members aged 0 to 9 years in 2024, the denominator of the served rates"
+tb_f_denom()
+```
+
+*Note.* The table counts members born from 2015 to 2024 in the latest snapshot of the member file. *Source:* BPJS Kesehatan Sample Data, regular sample.
+
+## Definitions and measures {#sec-data-defs}
+
+**The primary diagnosis of a hospital claim comes from the first non-empty field among FKL15A, FKL16, FKL17A and FKL18, and the primary-care diagnosis comes from FKP15.** The first three characters of the code identify the diagnosis. Twelve groups of codes classify the diagnoses: acute upper respiratory infection (J00 to J06), pneumonia (J12 to J18), other lower respiratory infection (J20 to J22), diarrhoea and gastroenteritis (A08, A09, K52), perinatal and neonatal conditions (P codes), dengue (A90, A91), malnutrition (E40 to E46), seizure and epilepsy (R56, G40), dental caries and oral disease (K00 to K05), vaccine-preventable diseases, otitis media (H65 to H67), nutritional anaemia (D50, D64), and urinary tract infection (N10, N39). The group "Other" holds every code outside the twelve groups. Patient counts overlap across groups because a child counts once in each group.
+
+**Hospital volume is measured in claims and inpatient episodes.** A claim, visit or episode is a single service event. An inpatient episode is a single admission and the unit for length of stay, severity and deaths. Admission severity is the claim's INA-CBG severity level (FKL23: 2 mild, 3 moderate, 4 severe). A hospital death is an admission with death as the discharge status (FKL14 equal to 3). A visit through the emergency department is a hospital claim with an emergency unit recorded as the service unit (FKL11). The analysis identifies use of an intensive care unit from intensive care, high dependency or ventilation terms in INA-CBG group names, so the measure is a proxy.
+
+**Ambulatory care sensitive conditions (ACSC) are diagnoses for which good primary care and immunisation should prevent an admission.** The broad code set covers gastroenteritis, pneumonia and other lower respiratory infection, asthma, infection of the ear, nose and throat, urinary tract infection, vaccine-preventable diseases, anaemia, seizure and epilepsy, malnutrition and dental disease. An ACSC admission is an inpatient episode with a primary diagnosis in the set, and the share uses all inpatient episodes in the year as the denominator. The share is a signal for review and not a verified measure of avoidable care.
+
+**Hospital spending is the verified amount (FKL48), the amount that BPJS Kesehatan verified, and not the amount claimed by the hospital.** Spending tables include only claims with a verified amount above zero. The weighted amount projects the sample to the scheme using the claim weight. The paper reports the weighted amount in IDR billion. Spending concentration ranks children by total verified hospital spending over the ten years.
+
+**The analysis identifies co-conditions in diagnosis fields FKL15A and SDX of children's hospital claims.** Among children with a hospital claim, the paper reports the share with a code for the condition in those fields.
+
+## What the data checks found {#sec-data-checks}
+
+**The 2022 primary-care file is almost empty, so the count of children served in 2022 is a lower bound.** The primary-care file records `r N$fktp22$text` visits in 2022, compared with `r N$fktp_lo$text` to `r N$fktp_hi$text` visits in each other year (@fig-b-year). The weighted count of children served falls to `r N$w22$text` in 2022 and returns to `r N$w23$text` in 2023 (@fig-a-trend). Hospital claims show no such gap in 2022, with `r N$inp22$text` admissions compared with `r N$inp21$text` in 2021. A later analysis of the same sample for children aged 0 to 17 years records `r N$e01_22$text` sampled children younger than five years in 2022, compared with `r N$raw22$text` in the study data. The two analyses agree for every other year within `r N$e01_agree$text` of the weighted count. The paper therefore treats 2022 separately in every series that includes primary care and never uses 2022 as a trough.
+
+**Year of birth determines age, and the served-rate denominator covers a wider age range than the numerator.** The numerator counts children served at age 0 to 4 at any time over ten years. The denominator counts the `r N$denom_raw$text` sampled members aged 0 to 9 years in 2024. A group's weighted served count can exceed the group's weighted member count, so the rates of DKI Jakarta (`r N$rate_dki$text` per 1,000) and the wage-earner segment (`r N$seg_ppu$text`) exceed 1,000. The rates are therefore read as an ordering and as ratios between groups, not as the share of children who were served. The concentration index of the all-services rate is not computed, because the served count exceeds the denominator in a segment (@sec-rq8-segments).
+
+**The summary tables passed `r N$val_ok$text` of `r N$val_n$text` arithmetic checks.** The checks in @tbl-validator cover whether the strata add up to the cohort, weighted counts are at least as large as sample counts, percentages in @tbl-t1 add up to about 100, children served are not fewer than children with an admission, spending shares are monotone, and rates are positive.
+
+```{r}
+#| label: tbl-validator
+#| tbl-cap: "Consistency checks of the summary tables"
+tb_q_validator()
+```
+
+*Note.* A status of OK means the check passed. *Source:* this study.
+
+**Recording of the referral link, diagnosis and discharge status changed over the years, so the series for 2015 and 2016 require careful interpretation.** The referral field (FKP02) is filled for 0.0% of the hospital claims in 2015 and 2016 and fills from 2018 (@sec-rq3-referral). Weighted hospital deaths fall from `r N$deaths16w$text` in 2016 to `r N$deaths17w$text` in 2017, and sampled deaths fall from `r N$deaths16$text` to `r N$deaths17$text`, while sampled admissions fall by only `r N$adm_drop1617$text` (@sec-rq5-deaths). The share of admissions for ACSC fell from `r N$acsc16$text` in 2016 to `r N$acsc17$text` in 2017. The analysis therefore interprets the death and ACSC series from 2017.
+
+**Three tables count records rather than children or compare unlike ages.** The table matching members' residence with registered facilities counts `r N$mf_tot$text` member records, more than the cohort of `r N$n_cohort$text` children, so each child can count in several years (@tbl-e1). The member characteristics in the last column of @tbl-t1 and in the representation index cover ages 0 to 9 years, a wider age range than the children served. The shares of the group "Other" (`r N$other_share$text` of claims) are not classified into a condition, so the twelve condition groups describe only part of the claims.

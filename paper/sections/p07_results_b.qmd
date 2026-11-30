@@ -1,0 +1,245 @@
+## RQ5: How many admissions are preventable, how many children die in hospital, and how many children return? {#sec-results-rq5}
+
+### Deaths recorded in hospital {#sec-rq5-deaths}
+
+**The sample records `r N$deaths_tot$text` hospital deaths among `r N$adm_tot$text` admissions, a case fatality of `r N$cfr$text`, highest at age 1 and in infants.** The case fatality of admissions is `r N$cfr_inf$text` for infants, `r N$cfr_1$text` at age 1, `r N$cfr_2$text` at age 2 and `r N$cfr_34$text` at ages 3 to 4 (@fig-f-cfrage, @tbl-f1). The figure is a lower bound of the risk of death because the claims record only deaths in hospital; deaths at home or on the way are absent.
+
+```{r}
+#| label: fig-f-cfrage
+#| fig-cap: "**The case fatality of admissions is highest for infants and for children of 1 year.** Deaths recorded at discharge as a share of the inpatient claims of the age. Companion: @tbl-f1. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.8
+ex_f_cfrage()
+```
+
+**Among condition groups with a death estimate, pneumonia has the highest case fatality, while diarrhoea has a low case fatality.** The case fatality is `r N$cfr_pneu$text` for pneumonia, `r N$cfr_peri$text` for perinatal and neonatal conditions, `r N$cfr_dengue$text` for dengue and `r N$cfr_diar$text` for diarrhoea, and the malnutrition value rests on fewer than 10 deaths (@fig-f-cfrcl, @tbl-f2). The comparison is descriptive. The claims do not estimate management effectiveness because selection into hospital and deaths outside hospital are not observed.
+
+```{r}
+#| label: fig-f-cfrcl
+#| fig-cap: "**Pneumonia has the highest case fatality among the groups with a death estimate.** Deaths recorded at discharge as a share of the inpatient claims coded to the group. The malnutrition value rests on fewer than 10 deaths. Companion: @tbl-f2. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.8
+ex_f_cfrcl()
+```
+
+**Sampled deaths fell from 2016 to 2017 and rose again from 2018.** The sample records `r N$deaths15$text` deaths in 2015 and `r N$deaths16$text` in 2016, then `r N$deaths18$text` in 2018 and `r N$deaths24$text` in 2024, while sampled admissions rise from `r N$adm18$text` in 2018 to `r N$adm24$text` in 2024 (@fig-f-mort, @tbl-f3). The change in admissions cannot explain the full fall in deaths from 2016 to 2017 (@sec-data-checks), so the series is interpreted from 2017.
+
+```{r}
+#| label: fig-f-mort
+#| fig-cap: "**Sampled hospital deaths fell sharply from 2016 to 2017 and rose again after 2018.** Deaths recorded at discharge in the sample, by year. The values of 2015 and 2016 are not comparable with later years. Companion: @tbl-f3. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.8
+ex_f_mort()
+```
+
+### Admissions for ambulatory care sensitive conditions and returns {#sec-rq5-acsc}
+
+**The share of admissions for ambulatory care sensitive conditions (ACSC) fell from `r N$acsc15$text` in 2015 to `r N$acsc20$text` in 2020, then rose to `r N$acsc24$text` in 2024.** The share was `r N$acsc22$text` in 2022 and `r N$acsc23$text` in 2023 (@fig-f-acsc, @tbl-f4). In 2024, `r N$acsc24n$text` of `r N$acsc24d$text` sampled admissions had a primary diagnosis in the ACSC set. The set is broad, so the share serves as a signal to review primary care and immunisation. The share does not measure avoidable admissions because claims do not show whether the child sought care earlier.
+
+```{r}
+#| label: fig-f-acsc
+#| fig-cap: "**About three admissions in ten were for ambulatory care sensitive conditions in 2023 and 2024.** Share of inpatient claims of the year with a primary diagnosis in the set of ambulatory care sensitive conditions. Companion: @tbl-f4. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.8
+ex_f_acsc()
+```
+
+**Diarrhoea, pneumonia and seizure are the three leading diagnoses among admissions for ambulatory care sensitive conditions.** The leading three-character codes are A09 (diarrhoea and gastroenteritis), J18 (pneumonia) and R56 (seizure), followed by J06 (acute upper respiratory infection) and J45 (asthma) (@tbl-f5).
+
+```{r}
+#| label: tbl-f5
+#| tbl-cap: "The leading diagnoses among admissions for ambulatory care sensitive conditions, unit is claims"
+tb_f_acsctop()
+```
+
+*Note.* The table lists the 12 diagnoses with the highest weighted claim counts. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+**Of the `r N$readm_n$text` admissions following an earlier admission of the same child, `r N$readm_30$text` (`r N$readm_pct$text`) begin within 30 days of the previous discharge.** The measure signals repeat contact. The claims do not distinguish clinical need, planned follow-up, transfers between hospitals or a poor first stay (@tbl-f6).
+
+```{r}
+#| label: tbl-f6
+#| tbl-cap: "Admissions within 30 days of the discharge of an earlier admission of the same child"
+tb_f_readmit()
+```
+
+*Note.* The denominator counts admissions following an earlier admission of the same child, and the numerator counts admissions beginning 0 to 30 days after the previous discharge. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+## RQ6: Which other conditions appear in the hospital records of the children? {#sec-results-rq6}
+
+**Neonatal conditions are recorded for `r N$co_peri$text` of the sampled children with a hospital claim, followed by diarrhoea, pneumonia and seizure.** For `r N$n_fkrtl_pts$text` sampled children, hospital claim diagnosis fields record a neonatal code for `r N$co_peri_n$text` children, diarrhoea for `r N$co_diar$text`, pneumonia for `r N$co_pneu$text` and seizure or epilepsy for `r N$co_seiz$text` (@fig-g, @tbl-g1). The fields record congenital anomalies for `r N$co_cong$text` children, tuberculosis for `r N$co_tb$text`, dengue for `r N$co_dengue$text`, anaemia for `r N$co_anaemia$text`, malnutrition for `r N$co_mal$text` and asthma for `r N$co_asthma$text`. Only fields FKL15A and SDX were examined. Malnutrition and anaemia appear alongside infection and neonatal conditions in the same hospital records. The claims do not show whether one condition preceded another.
+
+```{r}
+#| label: fig-g
+#| fig-cap: "**Neonatal conditions are the most common co-condition in the hospital records of children younger than five years.** Children with a hospital claim by condition recorded in the diagnosis fields FKL15A and SDX, with the share of the children with a hospital claim printed beside each bar. Companion: @tbl-g1. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.4
+ex_g()
+```
+
+## RQ7: What does the scheme spend on the hospital care of children? {#sec-results-rq7}
+
+### Spending by year and setting {#sec-rq7-year}
+
+**Hospital spending on children younger than five years was IDR `r N$cost24$text` billion in 2024, below the 2016 peak of IDR `r N$cost16$text` billion and above the 2020 low of IDR `r N$cost20$text` billion.** Weighted spending was IDR `r N$cost15$text` billion in 2015 and IDR `r N$cost23$text` billion in 2023 (@fig-h-year, @tbl-h1). In 2024, the mean verified amount per claim was IDR `r N$costmean24$text` and the median was IDR `r N$costmed24$text`. In the sample, 2024 spending was IDR `r N$costsamp24$text` billion before weighting.
+
+```{r}
+#| label: fig-h-year
+#| fig-cap: "**Weighted hospital spending on children younger than five years peaked in 2016, reached the lowest value in 2020 and rose again to 2024.** Weighted verified amount of hospital claims by year, IDR billion. Companion: @tbl-h1. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4.0
+ex_h_year()
+```
+
+**Inpatient care accounts for `r N$inp_share_decade$text` of spending over the ten years.** Of the IDR `r N$cost_total$text` billion in weighted spending over the ten years, inpatient claims account for IDR `r N$cost_inp$text` billion and outpatient claims for IDR `r N$cost_out$text` billion (@fig-h-setting, @tbl-h2). In 2024, inpatient claims account for `r N$inp_share24$text` of spending. The mean verified amount is IDR `r N$mean_inp$text` per inpatient claim and IDR `r N$mean_out$text` per outpatient claim.
+
+```{r}
+#| label: fig-h-setting
+#| fig-cap: "**Inpatient claims take almost nine tenths of the hospital spending on children younger than five years.** Weighted verified amount of hospital claims by setting, ten years, IDR billion. Companion: @tbl-h2. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 3.2
+ex_h_setting()
+```
+
+### Spending by condition, age and package {#sec-rq7-group}
+
+**Perinatal and neonatal conditions account for `r N$cost_peri_share$text` of spending, followed by pneumonia and diarrhoea.** Over the ten years, weighted spending is IDR `r N$cost_peri$text` billion for perinatal and neonatal conditions, IDR `r N$cost_pneu$text` billion for pneumonia (`r N$cost_pneu_share$text` of the total) and IDR `r N$cost_diar$text` billion for diarrhoea (`r N$cost_diar_share$text` of the total) (@fig-h-cluster, @tbl-h3). Mean claim amounts are highest for perinatal and neonatal conditions (IDR `r N$costc_peri$text`), pneumonia (IDR `r N$costc_pneu$text`) and nutritional anaemia (IDR `r N$costc_anaemia$text`).
+
+```{r}
+#| label: fig-h-cluster
+#| fig-cap: "**Perinatal and neonatal conditions take about one quarter of all hospital spending on children younger than five years.** Weighted verified amount of hospital claims coded to a condition group, ten years, IDR billion. Companion: @tbl-h3. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4.6
+ex_h_cluster()
+```
+
+**Infants account for `r N$cost_inf_share$text` of spending, and the mean claim amount falls with age.** Weighted spending is IDR `r N$cost_inf$text` billion for infants, IDR `r N$cost_1$text` billion at age 1, IDR `r N$cost_2$text` billion at age 2 and IDR `r N$cost_34$text` billion at ages 3 to 4 (@fig-h-age, @tbl-h4). The mean claim amount is IDR `r N$costa_inf$text` for infants and IDR `r N$costa_34$text` at ages 3 to 4. Age is measured at each event, so one child can contribute to spending at several ages.
+
+```{r}
+#| label: fig-h-age
+#| fig-cap: "**Infants absorb more than a third of the hospital spending on children younger than five years.** Weighted verified amount of hospital claims by age at the event, ten years, IDR billion. Companion: @tbl-h4. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 3.8
+ex_h_age()
+```
+
+**Case-based packages for pneumonia and newborn care lead spending, while a few packages have very high amounts per claim.** The package for mild simple pneumonia and whooping cough accounts for IDR `r N$cbg1$text` billion, and the package for newborns in birth weight group 5 without a major procedure accounts for IDR `r N$cbg2$text` billion (@tbl-h5). The package for severe long-term mechanical ventilation without tracheostomy has `r N$cbg_vent_n$text` claims and a mean amount of IDR `r N$cbg_vent_mean$text` per claim. Two packages appear only by code number.
+
+```{r}
+#| label: tbl-h5
+#| tbl-cap: "The 15 case-based packages with the highest hospital spending on children younger than five years, unit is IDR billion"
+tb_h_cbg()
+```
+
+*Note.* The INA-CBG package names are translated from the Indonesian names in the source file, and the two packages listed only by code number appear by number. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+**A small share of children accounts for a large share of spending: the costliest 1% of children with spending account for `r N$par1$text`, and the costliest 10% account for `r N$par10$text`.** The costliest 5% account for `r N$par5$text`, and the costliest 20% account for `r N$par20$text` (@fig-h-pareto, @tbl-h6). The ranking covers children with verified hospital spending above zero over the ten years.
+
+```{r}
+#| label: fig-h-pareto
+#| fig-cap: "**The costliest 10% of the children with hospital spending absorb almost half of the spending.** Share of the weighted spending of the ten years absorbed by the costliest 1, 5, 10 and 20 per cent of weighted children with verified spending above zero. Companion: @tbl-h6. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 3.8
+ex_h_pareto()
+```
+
+**Volume of care, intensity of care and payment differ across condition groups.** @fig-s1-intensity compares condition groups by number of children, share of children with an admission, spending and case fatality of admissions. Perinatal and neonatal conditions have a high share of children with an admission and the highest spending, while acute upper respiratory infection has the most children and a low share with an admission.
+
+```{r}
+#| label: fig-s1-intensity
+#| fig-cap: "**Condition groups differ in the number of children, the share with an admission, the spending and the case fatality.** Each point is a condition group. Horizontal axis: sampled children with a claim in the group. Vertical axis: share of the children with a claim in the group who have an admission coded to the group. Area: weighted verified spending of the ten years. Colour: deaths per 100 admissions (grey where no estimate exists). Companion: @tbl-s1. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 5.2
+ex_s1_intensity()
+```
+
+## RQ8: Is the care that children receive equal between provinces, islands and membership segments? {#sec-results-rq8}
+
+### Served rates by island and province {#sec-rq8-geo}
+
+**The served rate per 1,000 members is `r N$rate_java$text` on Java and `r N$rate_mp$text` in Maluku and Papua, a ratio of `r N$ratio_java_mp$text`.** The other islands have intermediate rates, with `r N$rate_sulawesi$text` on Sulawesi, `r N$rate_sumatra$text` on Sumatra, `r N$rate_kalimantan$text` on Kalimantan and `r N$rate_bali$text` in Bali and Nusa Tenggara (@fig-i-island, @tbl-i1). The cumulative rate is interpreted as a ranking (@sec-data-checks).
+
+```{r}
+#| label: fig-i-island
+#| fig-cap: "**The served rate on Java is more than twice the served rate in Maluku and Papua.** Weighted children served at ages 0 to 4 years over ten years per 1,000 weighted members aged 0 to 9 years in 2024, by island. Companion: @tbl-i1. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 3.8
+ex_i_island()
+```
+
+**Rates range from `r N$rate_dki$text` per 1,000 in DKI Jakarta to `r N$rate_papua$text` in Papua.** The four highest rates are in DKI Jakarta (`r N$rate_dki$text`), Aceh (`r N$rate_aceh$text`), the Riau Islands (`r N$rate_riau$text`) and DI Yogyakarta (`r N$rate_diy$text`), while the four lowest are in Papua, Maluku (`r N$rate_maluku$text`), West Papua (`r N$rate_wpapua$text`) and East Nusa Tenggara (`r N$rate_ntt$text`) (@tbl-i2, @fig-i-map, @fig-s3-provinces). The highest rates are in Java and western Sumatra, while the lowest rates are in eastern Indonesia.
+
+```{r}
+#| label: tbl-i2
+#| tbl-cap: "Served rate by province, the eight highest and the eight lowest, unit is children served per 1,000 members"
+tb_i_prov()
+```
+
+*Note.* The ten-year cumulative rate uses members aged 0 to 9 years in 2024 as the denominator. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: fig-i-map
+#| fig-cap: "**The served rate is lowest in the provinces of the east.** Weighted children served at ages 0 to 4 years over ten years per 1,000 weighted members aged 0 to 9 years in 2024, by province; the provinces of Papua are shown together. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 12
+#| fig-height: 5
+ex_i_map()
+```
+
+```{r}
+#| label: fig-s3-provinces
+#| fig-cap: "**Provincial served rates overlap between islands, and the provinces of Maluku and Papua lie below all others.** Each point is a province, grouped by island; the dashed line is the median of the provincial rates. Companion: @tbl-s3. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4.6
+ex_s3_provinces()
+```
+
+### Served rates by membership segment {#sec-rq8-segments}
+
+**The served rate of the wage-earner segment is `r N$seg_ratio$text` times the rate of the segment subsidised by the national budget.** The rate per 1,000 is `r N$seg_ppu$text` for PPU, `r N$seg_pbpu$text` for PBPU, `r N$seg_nw$text` for non-workers, `r N$seg_apbd$text` for PBI APBD and `r N$seg_apbn$text` for PBI APBN (@fig-i-seg, @tbl-i3). The inpatient ranking differs, with the highest rate in PBPU (`r N$inp_pbpu$text`), followed by PPU (`r N$inp_ppu$text`), non-workers (`r N$inp_nw$text`), PBI APBD (`r N$inp_apbd$text`) and PBI APBN (`r N$inp_apbn$text`) (@tbl-i4).
+
+```{r}
+#| label: fig-i-seg
+#| fig-cap: "**The served rate of the subsidised segments is far below the rate of the non-subsidised segments.** Weighted children served at ages 0 to 4 years over ten years per 1,000 weighted members aged 0 to 9 years in 2024, by membership segment. Companion: @tbl-i3. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 3.8
+ex_i_seg()
+```
+
+```{r}
+#| label: tbl-i4
+#| tbl-cap: "Inpatient served rate by membership segment, unit is children with an admission per 1,000 members"
+tb_i_seginp()
+```
+
+*Note.* The ten-year cumulative rate uses members aged 0 to 9 years in 2024 as the denominator. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+**The wage-earner segment is over-represented among children served, while the segment subsidised by the national budget is under-represented.** The representation index is `r N$ri_ppu$text` for PPU, `r N$ri_pbpu$text` for PBPU, `r N$ri_apbd$text` for PBI APBD and `r N$ri_apbn$text` for PBI APBN, with `r N$ri_java$text` for Java and `r N$ri_mp$text` for Maluku and Papua (@fig-i-repr, @tbl-i5). The comparison population is members aged 0 to 9 years, so the index compares different age ranges.
+
+```{r}
+#| label: fig-i-repr
+#| fig-cap: "**The segments subsidised by the national budget and the provinces of Maluku and Papua are under-represented among the children served.** Representation index of membership segments and islands: the share among the children served divided by the share among the members aged 0 to 9 years; one means equal shares. Companion: @tbl-i5. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4.6
+ex_i_repr()
+```
+
+### Formal measures of inequality {#sec-rq8-formal}
+
+**The share of children ever admitted differs by segment, although Cramer's V indicates a small gradient.** The weighted share of children with an admission is `r N$sg_pbpu$text` in PBPU, `r N$sg_ppu$text` in PPU, `r N$sg_apbd$text` in PBI APBD, `r N$sg_nw$text` in non-workers and `r N$sg_apbn$text` in PBI APBN (@tbl-i6). For the sampled children's table, chi-square is `r N$chi$text` with `r N$chi_df$text` degrees of freedom, and Cramer's V is `r N$cramer$text`, a small effect size.
+
+```{r}
+#| label: tbl-i6
+#| tbl-cap: "Share of children with an admission by membership segment, with the chi-square test"
+tb_i_sesgrad()
+```
+
+*Note.* The segment is a proxy of socioeconomic position and not household wealth. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+**The concentration index of the inpatient served rate is `r N$ci_inp$text`, and the inverse care ratio is `r N$icl_inp$text`.** A positive index means the inpatient rate is concentrated in higher-ranked segments. The ratio of inpatient served rates for non-subsidised versus subsidised members shows the same direction. The all-services concentration index is not computed because the served count exceeds the denominator in at least one segment. The aggregate inverse care ratio of the all-services rate is `r N$icl_all$text` (@tbl-i7).
+
+```{r}
+#| label: tbl-i7
+#| tbl-cap: "Concentration index and inverse care ratios of the served rate by membership segment"
+tb_i_ci()
+```
+
+*Note.* The Kakwani raw concentration index ranks segments from PBI APBN to non-workers. A wealth-based index requires household data. The aggregate ratio compares all non-subsidised members with all subsidised members, and the PBPU ratio compares the self-paying segment with the mean of the subsidised segments. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.

@@ -1,0 +1,31 @@
+# Methods {#sec-methods}
+
+## Units, weights and denominators {#sec-methods-units}
+
+**The child is the unit of analysis, counted once per year or once across the ten years, with every count weighted unless otherwise stated.** Annual counts of children served include each child once in the year. Counts by province, island, membership segment and age group include each child once over the ten years. A claim, visit or episode is a single service event and the unit for volume. An inpatient episode is a single admission and the unit for length of stay, severity and deaths. Each table and figure states the unit.
+
+**Rates per 1,000 members divide the children served over the ten years by the members of the same group in the member file of 2024.** The numerator counts each child once over the decade, and the denominator counts weighted members aged 0 to 9 years in 2024 (@sec-data-checks). The rates are cumulative, can exceed 1,000 and cannot be compared with an annual rate. The paper reports no national annual rate because no verified source gives the scheme's membership for each year. A weighted figure based on fewer than about thirty sampled children is read as an order of magnitude, and the companion tables show the sampled count beside the weighted count.
+
+## Measures {#sec-methods-measures}
+
+**The measures follow the questions.** The weighted annual count of children served, children served for the first time and levels of care used (primary care only, hospital only or both) describe numbers served and care pathways. Referral measures are the share of hospital claims with a recorded primary-care referral (field FKP02) and the referring facility type (FKL28). Comparing the districts of referring facilities (FKL25 and FKL26) and serving hospitals (FKL05 and FKL06) shows referral geography. The analysis checks whether the member's registered facility (PSTV13 and PSTV14) matches the member's residence (PSTV09 and PSTV10). Length of stay counts days between admission and discharge for an inpatient claim. Severity is the INA-CBG severity level (FKL23). The case fatality of admissions is the share of inpatient episodes with death as the discharge status. Readmission within 30 days means an admission beginning 0 to 30 days after discharge from the same child's previous admission. The readmission share uses all admissions following an earlier admission as the denominator. Among children with a hospital claim, each co-condition share measures the proportion with a given code in diagnosis fields FKL15A or SDX.
+
+## Spending on the verified amount {#sec-methods-cost}
+
+**Every rupiah figure is the verified amount (FKL48), the amount that BPJS Kesehatan verified, and not the amount claimed by the hospital.** Spending tables include only claims with a verified amount above zero, and missing amounts are distinct from zero amounts. The weighted amount projects the sample to the scheme using the claim weight. The paper reports spending separately for each year except where a figure explicitly covers the ten years. The paper compares nominal amounts across years without adjusting for prices. The costliest children have the highest total verified spending over the ten years. The concentration is the share of weighted spending absorbed by the costliest 1, 5, 10 and 20 per cent of weighted children.
+
+## Measures of inequality {#sec-methods-equity}
+
+**The analysis assesses inequality between membership segments, provinces and islands, and the claims contain no household wealth data.** Membership segment is the only proxy for socioeconomic position. The segments are the wage-earner segment (PPU), the self-paying informal segment (PBPU), non-workers, and the segments subsidised by the national budget (PBI APBN) and by regional budgets (PBI APBD). The representation index divides a group's share among children served by the group's share among members aged 0 to 9 years, with values above one indicating over-representation. The concentration index ranks the five segments from PBI APBN through PBI APBD, PBPU and PPU to non-workers, with a positive index indicating concentration of the served rate in the higher-ranked segments [@wagstaff1991]. The inverse care ratio divides the served rate of non-subsidised members by the served rate of subsidised members, with a ratio above one indicating that the better-off group is served more [@hart1971]. The paper also tests the gradient of the share of children ever admitted with a chi-square test and reports Cramer's V as the size of the effect.
+
+## Inference and assumptions {#sec-methods-inference}
+
+**The descriptive analysis reports no intervals.** The analysis has no variables for the primary sampling unit and stratum, so a design-based variance cannot be computed. Every statement about a group with less service describes a difference in recorded contact. The data cannot separate disease, access, diagnosis, coding and claim completeness. Comparisons between two numbers rely on the size of the difference and the sampled count shown beside each number. The guide in @tbl-reading explains how to interpret each type of number.
+
+```{r}
+#| label: tbl-reading
+#| tbl-cap: "What each class of number in the paper can bear"
+t_reading()
+```
+
+*Note.* The checks in @sec-data-checks determine the first rows. *Source:* this study.

@@ -1,0 +1,17 @@
+# Answers to the research questions {#sec-answers}
+
+**RQ1, size and trend.** The weighted number of children served rose from `r N$w15$text` in 2015 to `r N$w17$text` in 2017, fell by `r N$pand_drop$text` from 2019 to 2021 and reached `r N$w24$text` in 2024, `r N$ratio24_19$text` of the 2019 level. The count for 2022 is a lower bound.
+
+**RQ2, profile and geography.** Children aged 3 to 4 years account for `r N$age_3_4$text` of the cohort and infants for `r N$age_inf$text`. Java accounts for `r N$java_share$text` of children served. The served rate per 1,000 members is `r N$ratio_java_mp$text` times higher on Java than in Maluku and Papua.
+
+**RQ3, pathway.** Of the weighted children served, `r N$cov_fktp$text` used primary care only, `r N$cov_both$text` used both levels and `r N$cov_fkrtl$text` used a hospital only. In 2024, `r N$ref24$text` of hospital claims had a recorded referral. Claims list hospitals as the referrer for `r N$ref_hosp$text` of referred admissions, and `r N$refgeo_same$text` of referrals stay within the district.
+
+**RQ4, reasons for care.** Acute upper respiratory infection leads in primary care, and perinatal and neonatal conditions, diarrhoea and pneumonia lead among children with an admission. The mean stay is `r N$los_mean$text` days, with the longest mean stay at class A hospitals (`r N$los_a$text` days).
+
+**RQ5, preventable care and deaths.** Among admissions in 2024, `r N$acsc24$text` were for ambulatory care sensitive conditions. The case fatality of admissions is `r N$cfr$text`, with `r N$cfr_inf$text` for infants and `r N$cfr_1$text` at age 1. Among admissions following an earlier admission, `r N$readm_pct$text` begin within 30 days of the previous discharge.
+
+**RQ6, layered burden.** Neonatal conditions are recorded in `r N$co_peri$text` of the children with a hospital claim, diarrhoea in `r N$co_diar$text` and pneumonia in `r N$co_pneu$text`.
+
+**RQ7, spending.** Spending was IDR `r N$cost24$text` billion in 2024. Inpatient claims account for `r N$inp_share_decade$text` of spending over the ten years, perinatal and neonatal conditions for `r N$cost_peri_share$text`, infants for `r N$cost_inf_share$text`, and the costliest 10% of children with spending for `r N$par10$text`.
+
+**RQ8, inequality.** The wage-earner segment has `r N$seg_ratio$text` times the served rate of PBI APBN, the inpatient rate has a concentration index of `r N$ci_inp$text`, and Maluku and Papua have a representation index of `r N$ri_mp$text`.

@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this paper, its code or its tables, please cite the working paper as below."
+type: software
+title: "Under-Five Child Health under JKN, Indonesia, 2015-2024"
+version: "1"
+date-released: 2026-11-29
+url: "https://arcinstitute.or.id/working-papers/43/"
+repository-code: "https://github.com/arc-idn/wp-043-u5"
+license:
+  - CC-BY-4.0
+  - MIT
+authors:
+  - name: "ARC Research Center, Maternal Neonatal and Child Health"
+abstract: "Lower respiratory infections, diarrhoea and complications of birth are leading causes of death among children younger than five years worldwide (Perin et al., 2022). The national health insurance scheme, Jaminan Kesehatan Nasional (JKN), covers most Indonesian children. Little is known from JKN claims about how many children younger than five years the scheme serves over time, how children reach care, what conditions, deaths and costs the claims record, and whether care is equal between regions and membership segments. The analysis used JKN claims from 2015 to 2024 to describe care for children aged 0 to 4 years. Eight questions covered the number of children served over time, the children’s profile and geography, the care pathway, reasons for care, preventable care and deaths, other hospital conditions, spending and inequality."
+keywords:
+  - "JKN Services"
+  - "under-five"
+  - "child health"
+  - "paediatrics"
+  - "JKN"
+  - "utilisation"
+preferred-citation:
+  type: report
+  title: "Under-Five Child Health under JKN, Indonesia, 2015-2024"
+  authors:
+    - name: "ARC Research Center, Maternal Neonatal and Child Health"
+  institution:
+    name: "ARC Institute"
+  collection-title: "ARC Working Papers"
+  number: "43"
+  volume: 1
+  issue: "3"
+  version: "1"
+  year: 2026
+  month: 11
+  date-published: 2026-11-29
+  url: "https://arcinstitute.or.id/working-papers/43/"
+  license: CC-BY-4.0
